@@ -1,0 +1,5 @@
+2026/06/07-15:31:46.455 4e9f Reusing MANIFEST /home/italo/.config/chromium/Default/shared_proto_db/MANIFEST-000001
+2026/06/07-15:31:46.455 4e9f Recovering log #3
+2026/06/07-15:31:46.458 4e9f (ignoring error) /home/italo/.config/chromium/Default/shared_proto_db/000003.log: dropping 199 bytes; Corruption: missing start of fragmented record(2)
+2026/06/07-15:31:46.458 4e9f (ignoring error) /home/italo/.config/chromium/Default/shared_proto_db/000003.log: dropping 313 bytes; Corruption: missing start of fragmented record(2)
+2026/06/07-15:31:46.459 4e9f Reusing old log /home/italo/.config/chromium/Default/shared_proto_db/000003.log 

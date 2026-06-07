@@ -1,0 +1,120 @@
+
+/* --- CONFIGURAÇÕES GERAIS E FONTE --- */
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    min-height: 0;
+}
+
+/* Fundo invisível para a barra principal flutuar com espaçamento */
+window#waybar {
+    background: transparent;
+}
+
+/* --- EFEITO CÁPSULA PREMIUM (Módulos Individuais) --- */
+#workspaces,
+#clock,
+#pulseaudio,
+#network,
+#battery {
+    background: rgba(24, 24, 37, 0.65); /* Vidro escuro translúcido */xx
+    color: #cdd6f4;
+    border-radius: 16px;
+    padding: 5px 16px;
+    margin: 8px 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Efeito de iluminação ao passar o mouse por cima de qualquer bloco */
+#clock:hover,
+#pulseaudio:hover,
+#network:hover,
+#battery:hover {
+    background: rgba(30, 30, 46, 0.85);
+    border: 1px solid rgba(137, 180, 250, 0.3);
+    box-shadow: 0 4px 20px rgba(137, 180, 250, 0.15);
+    transform: translateY(-1px);
+}
+
+/* --- LADO ESQUERDO: WORKSPACES (ESTILO ANIME LÍQUIDO) --- */
+#workspaces {
+    background: rgba(24, 24, 37, 0.65);
+    padding: 3px 8px;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: #585b70;
+    background: transparent;
+    font-size: 14px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Quando a área de trabalho tem apps abertos, mas não está focada */
+#workspaces button.visible {
+    color: #a6adc8;
+}
+
+/* A ÁREA DE TRABALHO ATUAL (Ganha um degradê neon e expande) */
+#workspaces button.active {
+    color: #11111b;
+    background: linear-gradient(45deg, #b4befe, #f5c2e7); /* Degradê Pastel/Cyber */
+    border-radius: 12px;
+    padding: 0 15px;
+    box-shadow: 0 0 10px rgba(245, 194, 231, 0.4);
+}
+
+/* --- CENTRO: O RELÓGIO FLUTUANTE DE LUXO --- */
+#clock {
+    color: #cdd6f4;
+    background: linear-gradient(135deg, rgba(180, 190, 254, 0.15), rgba(245, 194, 231, 0.15));
+    border: 1px solid rgba(180, 190, 254, 0.25);
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+/* --- LADO DIREITO: ÍCONES VIBRANTES --- */
+#pulseaudio {
+    color: #a6e3a1; /* Verde esmeralda pastel */
+    border-bottom: 2px solid rgba(166, 227, 161, 0.4);
+}
+
+#network {
+    color: #89b4fa; /* Blue Sky */
+    border-bottom: 2px solid rgba(137, 180, 250, 0.4);
+}
+
+#network.disconnected {
+    color: #f38ba8;
+    border-bottom: 2px solid #f38ba8;
+}
+
+#battery {
+    color: #f9e2af; /* Amarelo sol sutil */
+    border-bottom: 2px solid rgba(249, 226, 175, 0.4);
+}
+
+#battery.charging {
+    color: #a6e3a1;
+}
+
+/* Animação Crítica se a bateria estiver morrendo */
+#battery.critical:not(.charging) {
+    background-color: rgba(243, 139, 168, 0.25);
+    color: #f38ba8;
+    border: 1px solid #f38ba8;
+    animation: pulse 1s infinite alternate;
+}
+
+/* --- ANIMAÇÕES --- */
+@keyframes pulse {
+    to {
+        box-shadow: 0 0 15px rgba(243, 139, 168, 0.6);
+        background-color: rgba(243, 139, 168, 0.4);
+    }
+}

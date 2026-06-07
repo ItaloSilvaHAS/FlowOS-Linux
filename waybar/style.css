@@ -1,0 +1,72 @@
+/* --- CONFIGURAÇÕES GERAIS --- */
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "Ubuntu Nerd Font", sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+/* --- SEÇÕES FLUTUANTES (CÁPSULAS) --- */
+#workspaces,
+#clock,
+#pulseaudio,
+#network,
+#battery {
+    background: rgba(24, 24, 37, 0.75);
+    color: #cdd6f4;
+    border-radius: 16px;
+    padding: 5px 16px;
+    margin: 8px 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* --- WORKSPACES (ESTILO CAPSULA ANIME) --- */
+#workspaces {
+    background: rgba(24, 24, 37, 0.75);
+    padding: 3px 8px;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: #a6adc8;
+    background: transparent;
+}
+
+/* A área atual ganha o degradê rosa/roxo lindo */
+#workspaces button.active {
+    color: #11111b;
+    background: linear-gradient(45deg, #b4befe, #f5c2e7);
+    border-radius: 12px;
+}
+
+/* --- RELÓGIO CENTRAL --- */
+/* --- RELÓGIO CENTRAL (Corrigido para leitura) --- */
+#clock {
+    color: #1e1e2e; /* Letras escuras para dar contraste perfeito */
+    background: #b4befe; /* Fundo roxo pastel sólido/forte */
+    border: 1px solid #74c7ec;
+    font-size: 14px;
+}
+
+/* --- ÍCONES DIREITOS --- */
+#pulseaudio {
+    color: #a6e3a1; /* Verde */
+}
+
+#network {
+    color: #89b4fa; /* Azul */
+}
+
+#battery {
+    color: #f9e2af; /* Amarelo */
+}
+
+#battery.critical {
+    color: #f38ba8;
+    background: rgba(243, 139, 168, 0.2);
+}
